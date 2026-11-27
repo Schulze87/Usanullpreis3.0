@@ -19,6 +19,12 @@
             <label>Rule Builder Regel</label>
             <label lang="en-GB">Rule Builder Rule</label>
         </component>
-    </card>
 
+        <component name="sw-entity-single-select">
+            <name>blockedOrderStateId</name>
+            <entity>state_machine_state</entity>
+            <label>Bestellstatus, bei dem das Plugin inaktiv ist</label>
+            <label lang="en-GB">Order state that disables the plugin</label>
+        </component>
+    </card>
 </config>
