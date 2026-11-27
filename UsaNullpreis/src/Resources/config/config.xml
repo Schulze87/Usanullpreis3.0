@@ -1,30 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services
+           https://symfony.com/schema/dic/services/services-1.0.xsd">
 
-    <card>
-        <title>USA Nullpreis Einstellungen</title>
-        <title lang="en-GB">USA Zero Price Settings</title>
+    <services>
+        <service id="UsaNullpreis\Core\Checkout\Cart\UsaNullpreisCartProcessor">
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="logger" on-invalid="null"/>
+            <tag name="shopware.cart.processor" priority="-100"/>
+            <tag name="monolog.logger" channel="UsaNullpreis"/>
+        </service>
 
-        <component name="sw-entity-single-select">
-            <name>customerGroupId</name>
-            <entity>customer_group</entity>
-            <label>Kundengruppe</label>
-            <label lang="en-GB">Customer Group</label>
-        </component>
+        <service id="UsaNullpreis\Twig\UsaNullpreisExtension">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="twig.extension"/>
+        </service>
 
-        <component name="sw-entity-single-select">
-            <name>ruleId</name>
-            <entity>rule</entity>
-            <label>Rule Builder Regel</label>
-            <label lang="en-GB">Rule Builder Rule</label>
-        </component>
-
-        <component name="sw-entity-single-select">
-            <name>blockedOrderStateId</name>
-            <entity>state_machine_state</entity>
-            <label>Bestellstatus, bei dem das Plugin inaktiv ist</label>
-            <label lang="en-GB">Order state that disables the plugin</label>
-        </component>
-    </card>
-</config>
+        <service id="UsaNullpreis\Storefront\Controller\UsaNullpreisController" public="true">
+            <argument type="service" id="order.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+    </services>
+</container>
