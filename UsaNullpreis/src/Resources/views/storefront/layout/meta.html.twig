@@ -7,6 +7,13 @@
     {% if context.currentCustomerGroup.id == usaNullpreisCustomerGroupId
         or usaNullpreisRuleId in context.ruleIds %}
         {% set usaNullpreisActive = true %}
+    {% endif %}
+
+    {% if page.order is defined and usa_nullpreis_is_blocked(page.order, context) %}
+        {% set usaNullpreisActive = false %}
+    {% endif %}
+
+    {% if usaNullpreisActive %}
         <style>
             .order-item-detail-summary { display: none; }
             .line-item-total-price-value { display: none; }
